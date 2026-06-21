@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>回声编年史 - Echo Chronicles</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Left: Canvas -->
+    <div id="canvas-container">
+      <canvas id="game-canvas"></canvas>
+
+      <div id="canvas-overlay">
+        <div id="stats-panel">
+          <div class="stat-row"><span class="stat-label">💎 结晶</span><span class="stat-value" id="crystal-count">0</span></div>
+          <div class="stat-row"><span class="stat-label">📅 天数</span><span class="stat-value" id="day-count">1</span></div>
+          <div class="stat-row"><span class="stat-label">📝 记录</span><span class="stat-value" id="entry-count">0</span></div>
+        </div>
+        <div id="stage-info">
+          <div id="stage-name">初芽 (1/4)</div>
+          <div id="stage-desc">荒芜的小岛开始苏醒...</div>
+          <div id="stage-unlock">已解锁: 基础花草</div>
+        </div>
+      </div>
+
+      <!-- Emotion Feedback Popup -->
+      <div id="emotion-feedback">
+        <span id="feedback-icon"></span>
+        <span id="feedback-name"></span>
+        <span id="feedback-intensity"></span>
+        <span id="feedback-reward"></span>
+      </div>
+
+      <!-- Notification -->
+      <div id="notification"></div>
+    </div>
+
+    <!-- Right: Sidebar -->
+    <div id="sidebar">
+      <div id="sidebar-title">🌿 回声编年史</div>
+      <div id="sidebar-subtitle">你的情绪，塑造世界</div>
+
+      <!-- Input -->
+      <div id="input-area">
+        <textarea id="emotion-input" placeholder="今天心情怎么样？分享你的故事..." rows="1"></textarea>
+        <button id="submit-btn" onclick="Game.submitEmotion()">💫 分享心情</button>
+      </div>
+
+      <!-- Quick moods -->
+      <div id="quick-moods">
+        <button class="quick-btn" onclick="quickMood('今天好开心啊，阳光真美好！')">😊 开心</button>
+        <button class="quick-btn" onclick="quickMood('安安静静地喝杯茶，很惬意')">😌 平静</button>
+        <button class="quick-btn" onclick="quickMood('有点难过，下雨天总是让人emo')">😢 忧伤</button>
+        <button class="quick-btn" onclick="quickMood('想起小时候在老家院子里的日子')">🫶 怀念</button>
+        <button class="quick-btn" onclick="quickMood('明天要面试了好紧张啊')">😰 焦虑</button>
+        <button class="quick-btn" onclick="quickMood('哇！居然收到了offer太惊喜了！')">✨ 惊喜</button>
+      </div>
+
+      <!-- Character Customization -->
+      <div id="customize-section">
+        <div id="customize-title">🌈 厘米秀定制</div>
+        <div id="customize-buttons">
+          <button class="customize-btn" onclick="cycleHair()" title="发型">💇 发型</button>
+          <button class="customize-btn" onclick="cycleColor('hair')" title="发色">🎨 发色</button>
+          <button class="customize-btn" onclick="cycleColor('eye')" title="瞳色">👁 瞳色</button>
+          <button class="customize-btn" onclick="cycleColor('outfit')" title="衣服">👕 衣服</button>
+          <button class="customize-btn" onclick="cycleAccessory()" title="饰品">💍 饰品</button>
+          <button class="customize-btn random-btn" onclick="randomCharacter()" title="随机">🎲 随机</button>
+        </div>
+      </div>
+
+      <!-- History -->
+
+      <div id="history-section">
+        <div id="history-title">📜 情绪编年史</div>
+        <div id="history-list"></div>
+      </div>
+
+      <!-- Footer -->
+      <div id="footer">
+        <span id="footer-info">Echo Chronicles v1.0</span>
+        <button id="clear-btn" onclick="Game.clearData()">🗑️ 重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function quickMood(text) {
+      document.getElementById("emotion-input").value = text;
+      Game.submitEmotion();
+    }
+  </script>
+  <script src="js/emotion.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/character.js"></script>
+  <script src="js/island.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
